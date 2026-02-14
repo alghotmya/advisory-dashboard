@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Guide | Advisory Command Tower</title>
+  <style>
+    :root { font-family: "Inter", system-ui, sans-serif; line-height: 1.6; color: #0f172a; background: #f4f6fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f4f6fb; }
+    .doc { max-width: 920px; margin: 0 auto; padding: 40px 24px 60px; }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; color: #0f172a; }
+    h2 { font-size: 1.35rem; margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; color: #1e293b; }
+    h3 { font-size: 1.1rem; margin: 24px 0 10px; color: #334155; }
+    p, li { margin: 0 0 10px; color: #475569; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; font-weight: 600; color: #64748b; margin: 0 0 4px; }
+    .lead { font-size: 1.05rem; color: #475569; margin-bottom: 24px; }
+    ul, ol { margin: 0 0 16px; padding-left: 1.4rem; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.88rem; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(15,23,42,0.06); }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f1f5f9; font-weight: 600; color: #334155; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    tr:last-child td { border-bottom: none; }
+    .card { background: #fff; border-radius: 16px; padding: 24px; margin: 20px 0; box-shadow: 0 10px 30px rgba(15,23,42,0.08); }
+    .card h2, .card h3 { margin-top: 0; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.86em; }
+    .toc { background: #fff; border-radius: 12px; padding: 20px 24px; margin-bottom: 32px; box-shadow: 0 4px 20px rgba(15,23,42,0.06); }
+    .toc a { color: #1d4ed8; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .toc ul { list-style: none; padding-left: 0; margin: 0; }
+    .toc li { margin: 8px 0; }
+    .ref { font-size: 0.85rem; color: #64748b; margin-top: 8px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; background: #e0e7ff; color: #3730a3; }
+    .doc-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 0 16px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
+    .doc-nav a { color: #1d4ed8; text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+    .doc-nav a:hover { text-decoration: underline; }
+    .doc-nav span { color: #94a3b8; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <nav class="doc-nav" aria-label="Documentation navigation">
+      <a href="/docs.html">Documentation</a>
+      <span>·</span>
+      <a href="/design.html">Design Doc</a>
+      <span>·</span>
+      <a href="/user-guide.html">User Guide</a>
+      <span>·</span>
+      <a href="/entity-diagram.html">Entity Diagram</a>
+      <span>·</span>
+      <a href="/faq.html">FAQ</a>
+      <span>·</span>
+      <a href="/">Dashboard</a>
+    </nav>
+    <p class="eyebrow">Advisory Command Tower · User Guide</p>
+    <h1>User Guide for the Tool</h1>
+    <p class="lead">This guide is derived from the canonical Excel workbook (<code>EP_Canonical_Definitions_For_Cursor_v2_with_Legend.xlsx</code>). It explains how to use the Advisory Command Tower, key concepts, and the definition of each field used in the app and database.</p>
+
+    <nav class="toc" aria-label="Table of contents">
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#readme">1) README – Purpose & how to use</a></li>
+        <li><a href="#readme-concepts">2) Key concepts</a></li>
+        <li><a href="#readme-app">3) How to use in the app</a></li>
+        <li><a href="#dictionary">4) Data dictionary (field definitions)</a></li>
+        <li><a href="#abbreviations">5) Abbreviations legend</a></li>
+      </ul>
+    </nav>
+
+    <!-- README content from Excel -->
+    <section id="readme" class="card">
+      <h2>1) README – Purpose</h2>
+      <ul>
+        <li>This workbook is a canonical, database-ready reference derived from the EP master workbook (v4).</li>
+        <li>Use it to define DynamoDB entities, seed initial records, and drive dropdowns/validation in the UI.</li>
+      </ul>
+    </section>
+
+    <section id="readme-concepts" class="card">
+      <h2>2) Key concepts</h2>
+      <ul>
+        <li><strong>One LoB (Program Area) = one profile record</strong> (sheet: <code>LoBs_Canonical</code>).</li>
+        <li><strong>deliveryGroupType</strong> distinguishes <code>CLUSTER</code> (8 clusters) vs <code>ENTERPRISE_DIVISION</code> (ITS).</li>
+        <li>EP adoption status is canonicalized (sheet: <code>EP_State_Mapping</code>) and stored on each LoB profile.</li>
+        <li>Capabilities are treated as “puzzle pieces” (sheet: <code>EP_Capability_Library</code>). Seed rows are provided per LoB (<code>LoB_Capability_Seed</code>).</li>
+        <li>Intake categories include 1–8 plus <strong>9 = Other/Non-EP (free-text required)</strong>.</li>
+      </ul>
+    </section>
+
+    <section id="readme-app" class="card">
+      <h2>3) How to use in the app</h2>
+      <ul>
+        <li><code>LoBs_Canonical</code> becomes your primary Owner Entity table (LoB profile).</li>
+        <li><code>EP_Capability_Library</code> drives capability catalog + UI checklists.</li>
+        <li><code>LoB_Capability_Seed</code> can initialize LoB–capability states with <code>currentState=UNKNOWN</code> (to be filled during discovery).</li>
+        <li><code>Document_Types</code> drives document register classification for BRD/SRD/SSD/SOW/etc.</li>
+        <li><code>DATA_DICTIONARY</code>: field-by-field definitions and allowed values for each sheet/table.</li>
+        <li><code>ABBREVIATIONS_LEGEND</code>: abbreviations for clusters, ministries, and common terms.</li>
+      </ul>
+    </section>
+
+    <!-- Data dictionary – field definitions from Excel DATA_DICTIONARY sheet -->
+    <section id="dictionary" class="card">
+      <h2>4) Data dictionary (field definitions)</h2>
+      <p>Each table/sheet and its fields, with type, allowed values, definition, and example. Use these for validation and UI labels.</p>
+
+      <h3>Clusters_and_ITS</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Allowed Values</th><th>Definition</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>deliveryGroupType</td><td>enum</td><td>CLUSTER \| ENTERPRISE_DIVISION</td><td>Whether the servicing organization is one of the 8 GovTech clusters (CLUSTER) or an enterprise tech division (ENTERPRISE_DIVISION).</td><td>CLUSTER</td></tr>
+          <tr><td>deliveryGroupCode</td><td>string</td><td>CAC, CSC, CYSSC, GSIC, HSC, JTS, LRC, LTC, ITS</td><td>Short code for the cluster or enterprise division.</td><td>GSIC</td></tr>
+          <tr><td>deliveryGroupName</td><td>string</td><td>free text</td><td>Full name of the cluster/division.</td><td>Government Services Integration Cluster</td></tr>
+          <tr><td>isCluster</td><td>boolean</td><td>TRUE/FALSE</td><td>TRUE if the deliveryGroupCode is one of the 8 clusters; FALSE if enterprise division (e.g., ITS).</td><td>TRUE</td></tr>
+        </tbody>
+      </table>
+
+      <h3>PortfolioOwners</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Allowed Values</th><th>Definition</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>portfolioOwnerCode</td><td>string</td><td>ministry/owner code</td><td>Short code used in the dataset for the ministry/owner.</td><td>MAG</td></tr>
+          <tr><td>portfolioOwnerName</td><td>string</td><td>free text</td><td>Full name of the ministry/owner.</td><td>Ministry of the Attorney General</td></tr>
+          <tr><td>ownerTypeTypical</td><td>enum</td><td>Ministry/Office \| Agency</td><td>Typical organization type for the owner code.</td><td>Ministry/Office</td></tr>
+        </tbody>
+      </table>
+
+      <h3>LoBs_Canonical</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Allowed Values</th><th>Definition</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>lobId</td><td>string</td><td>LOB_&lt;...&gt;</td><td>System identifier for the LoB (Program Area) profile. Stable primary key for the LoB in the database.</td><td>LOB_MAG_PJC</td></tr>
+          <tr><td>lobKey</td><td>string</td><td>&lt;OwnerCode&gt;#&lt;Acronym or Name&gt;</td><td>Deterministic business key to help deduplicate LoBs. Usually PortfolioOwnerCode#Acronym.</td><td>MAG#PJC</td></tr>
+          <tr><td>programAreaName</td><td>string</td><td>free text</td><td>Canonical Program Area / Line of Business name (LoB).</td><td>Provincial Jury Centre</td></tr>
+          <tr><td>acronym</td><td>string</td><td>free text/blank</td><td>Program Area acronym when available; otherwise blank or descriptive.</td><td>PJC</td></tr>
+          <tr><td>ownerType</td><td>string</td><td>free text</td><td>Owner category as provided in your sources (e.g., Ministry, Agency, Central Agency). Use for display and filtering.</td><td>Ministry</td></tr>
+          <tr><td>portfolioOwnerCode</td><td>string</td><td>see PortfolioOwners</td><td>Ministry/owner short code that owns the LoB.</td><td>MAG</td></tr>
+          <tr><td>portfolioOwnerName</td><td>string</td><td>free text</td><td>Full ministry/owner name for the LoB.</td><td>Ministry of the Attorney General</td></tr>
+          <tr><td>deliveryGroupType</td><td>enum</td><td>CLUSTER \| ENTERPRISE_DIVISION</td><td>Whether the servicing organization is a cluster or enterprise division.</td><td>CLUSTER</td></tr>
+          <tr><td>deliveryGroupCode</td><td>string</td><td>see Clusters_and_ITS</td><td>Cluster code or enterprise division code providing delivery/support for this LoB.</td><td>JTS</td></tr>
+          <tr><td>deliveryGroupName</td><td>string</td><td>free text</td><td>Full name for deliveryGroupCode.</td><td>Justice Technology Services</td></tr>
+          <tr><td>serviceOntarioFlag</td><td>enum</td><td>Y \| N \| U</td><td>Whether ServiceOntario is involved for the LoB (Y=yes, N=no, U=unknown/not specified).</td><td>Y</td></tr>
+          <tr><td>epAdoptionStatus</td><td>enum</td><td>LIVE \| ONBOARDING \| MIGRATION_WIP \| ON_HOLD \| NOT_ON_EP \| DECOMMISSIONED \| UNKNOWN</td><td>Canonical EP cloud adoption status used for reporting and dashboards.</td><td>LIVE</td></tr>
+          <tr><td>epGoLiveDate</td><td>date</td><td>YYYY-MM-DD or blank</td><td>If epAdoptionStatus=LIVE, the actual go-live date on EP Cloud (when available).</td><td>2025-11-05</td></tr>
+          <tr><td>epTargetGoLiveDate</td><td>date</td><td>YYYY-MM-DD or blank</td><td>If not LIVE, the expected/target go-live date (when available).</td><td>2026-03-15</td></tr>
+          <tr><td>epTargetWindow</td><td>string</td><td>free text/blank</td><td>If the plan is provided as a window rather than a date (e.g., 2026-27, In-Progress).</td><td>2026-27</td></tr>
+          <tr><td>epStateSource</td><td>string</td><td>free text/blank</td><td>Source note describing where EP status/date was derived from (e.g., which table/list).</td><td>Live dated EP Cloud table</td></tr>
+        </tbody>
+      </table>
+
+      <h3>EP_Intake_Categories_1to9</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Allowed Values</th><th>Definition</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>epCategoryId</td><td>integer</td><td>1..9</td><td>Intake category identifier. Categories 1–8 are controlled; 9 is Other/Non-EP Intake (Free Text).</td><td>7</td></tr>
+          <tr><td>epCategoryName</td><td>string</td><td>free text</td><td>Category display name.</td><td>Integration / External System</td></tr>
+          <tr><td>epCategoryDescription</td><td>string</td><td>free text</td><td>Definition of the intake category (what it covers).</td><td>Requests that require integration with external systems such as CRM/KMS.</td></tr>
+          <tr><td>otherTextRequired</td><td>boolean</td><td>TRUE/FALSE</td><td>TRUE only for category 9, meaning the intake record must include a free-text explanation.</td><td>TRUE</td></tr>
+        </tbody>
+      </table>
+
+      <h3>EP_Capability_Library</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Allowed Values</th><th>Definition</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>capabilityId</td><td>string</td><td>UPPER_SNAKE_CASE</td><td>Deterministic identifier for a capability (generated from domain + feature). Recommended stable key for DynamoDB.</td><td>CUSTOMER_INTERACTION_CHANNELS_VOICE</td></tr>
+          <tr><td>domain</td><td>string</td><td>free text</td><td>Capability domain (functionality grouping).</td><td>Customer Interaction Channels</td></tr>
+          <tr><td>feature</td><td>string</td><td>free text</td><td>Specific capability/feature name.</td><td>Voice</td></tr>
+          <tr><td>Availability</td><td>string</td><td>Y/N/blank</td><td>Whether the capability is available today in EP (from your matrix).</td><td>Y</td></tr>
+          <tr><td>Planned</td><td>string</td><td>Y/N/blank</td><td>Whether the capability is planned (from your matrix).</td><td>Y</td></tr>
+          <tr><td>Notes</td><td>string</td><td>free text/blank</td><td>Notes and constraints from your capability matrix.</td><td>No live client; uses AWS QnABot</td></tr>
+        </tbody>
+      </table>
+
+      <h3>LoB_Capability_Seed</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Allowed Values</th><th>Definition</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>lobId</td><td>string</td><td>see LoBs_Canonical</td><td>LoB identifier referencing LoBs_Canonical.lobId.</td><td>LOB_MOH_HOTLINE</td></tr>
+          <tr><td>lobKey</td><td>string</td><td>see LoBs_Canonical</td><td>LoB business key referencing LoBs_Canonical.lobKey.</td><td>MOH#HEALTH HOTLINE</td></tr>
+          <tr><td>programAreaName</td><td>string</td><td>free text</td><td>LoB display name (denormalized for readability).</td><td>Health Hotline</td></tr>
+          <tr><td>portfolioOwnerCode</td><td>string</td><td>see PortfolioOwners</td><td>Owning ministry/owner code (denormalized for filtering).</td><td>MOH</td></tr>
+          <tr><td>deliveryGroupCode</td><td>string</td><td>see Clusters_and_ITS</td><td>Cluster/division code (denormalized for filtering).</td><td>HSC</td></tr>
+          <tr><td>serviceOntarioFlag</td><td>enum</td><td>Y \| N \| U</td><td>ServiceOntario involvement flag (denormalized for filtering).</td><td>N</td></tr>
+          <tr><td>epAdoptionStatus</td><td>enum</td><td>see LoBs_Canonical.epAdoptionStatus</td><td>EP adoption status (denormalized for filtering).</td><td>ONBOARDING</td></tr>
+          <tr><td>capabilityId</td><td>string</td><td>see EP_Capability_Library</td><td>Capability identifier for this LoB capability row.</td><td>WORKFORCE_MANAGEMENT_FORECASTING</td></tr>
+          <tr><td>domain</td><td>string</td><td>free text</td><td>Capability domain (denormalized).</td><td>Workforce Management</td></tr>
+          <tr><td>feature</td><td>string</td><td>free text</td><td>Capability feature (denormalized).</td><td>Forecasting</td></tr>
+          <tr><td>currentState</td><td>enum</td><td>UNKNOWN \| ENABLED \| NOT_ENABLED \| PLANNED \| BLOCKED</td><td>Discovery/assessment state for whether the LoB has adopted this capability.</td><td>UNKNOWN</td></tr>
+          <tr><td>plannedDate</td><td>string/date</td><td>YYYY-MM-DD or blank</td><td>Optional target date for enabling the capability (if PLANNED).</td><td>2026-06-30</td></tr>
+          <tr><td>assessmentNotes</td><td>string</td><td>free text/blank</td><td>Discovery notes about adoption, gaps, constraints, dependencies.</td><td>Requires CRM integration first.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Document_Types</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Allowed Values</th><th>Definition</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>docType</td><td>enum</td><td>CHARTER, BRD, SRD, SSD, SOW, MOP, CUTOVER, ROLLBACK, GO_NO_GO, TRAINING, KMS, OTHER</td><td>Document type code used to classify and filter linked artifacts per LoB.</td><td>BRD</td></tr>
+          <tr><td>description</td><td>string</td><td>free text</td><td>Meaning of the docType.</td><td>Business Requirements Document</td></tr>
+        </tbody>
+      </table>
+
+      <h3>EP_State_Mapping</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Allowed Values</th><th>Definition</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>epStateRaw</td><td>string</td><td>free text</td><td>EP status label as seen in source tables/lists.</td><td>In-Progress</td></tr>
+          <tr><td>epAdoptionStatus</td><td>enum</td><td>see LoBs_Canonical.epAdoptionStatus</td><td>Canonical status used in the database derived from epStateRaw.</td><td>ONBOARDING</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Abbreviations legend from Excel ABBREVIATIONS_LEGEND -->
+    <section id="abbreviations" class="card">
+      <h2>5) Abbreviations legend</h2>
+      <p>Clusters, ministry/owner codes, and document types. Use for filters and labels in the UI.</p>
+      <h3>Clusters (deliveryGroupCode)</h3>
+      <table>
+        <thead><tr><th>Code</th><th>Meaning</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>CAC</td><td>Central Agencies Cluster</td><td>GovTech delivery group.</td></tr>
+          <tr><td>CSC</td><td>Community Services Cluster</td><td>GovTech delivery group.</td></tr>
+          <tr><td>CYSSC</td><td>Children, Youth and Social Services Cluster</td><td>GovTech delivery group.</td></tr>
+          <tr><td>GSIC</td><td>Government Services Integration Cluster</td><td>GovTech delivery group.</td></tr>
+          <tr><td>HSC</td><td>Health Services Cluster</td><td>GovTech delivery group.</td></tr>
+          <tr><td>JTS</td><td>Justice Technology Services</td><td>GovTech delivery group.</td></tr>
+          <tr><td>LRC</td><td>Land and Resources Cluster</td><td>GovTech delivery group.</td></tr>
+          <tr><td>LTC</td><td>Labour and Transportation Cluster</td><td>GovTech delivery group.</td></tr>
+        </tbody>
+      </table>
+      <h3>Enterprise division</h3>
+      <table>
+        <thead><tr><th>Code</th><th>Meaning</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>ITS</td><td>Infrastructure Technology Services</td><td>GovTech delivery group.</td></tr>
+        </tbody>
+      </table>
+      <h3>Ministry / owner codes (examples)</h3>
+      <table>
+        <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Agency</td><td>Agency (portfolio owner not specified)</td></tr>
+          <tr><td>CAB</td><td>Central Agencies Board / Cabinet Office</td></tr>
+          <tr><td>EDU</td><td>Ministry of Education</td></tr>
+          <tr><td>MAG</td><td>Ministry of the Attorney General</td></tr>
+          <tr><td>MCCSS</td><td>Ministry of Children, Community and Social Services</td></tr>
+          <tr><td>MOH</td><td>Ministry of Health</td></tr>
+          <tr><td>MTO</td><td>Ministry of Transportation</td></tr>
+          <tr><td>MPBSDP</td><td>Ministry of Public and Business Service Delivery and Procurement</td></tr>
+          <tr><td>SOLGEN</td><td>Ministry of the Solicitor General</td></tr>
+        </tbody>
+      </table>
+      <h3>Document types</h3>
+      <table>
+        <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>BRD</td><td>Business Requirements Document</td></tr>
+          <tr><td>SRD</td><td>System Requirements Document</td></tr>
+          <tr><td>SSD</td><td>Solution/System Design Document</td></tr>
+          <tr><td>SOW</td><td>Statement of Work</td></tr>
+          <tr><td>MOP</td><td>Method of Procedure / runbook</td></tr>
+          <tr><td>KMS</td><td>Knowledge article / knowledge base reference</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="ref" style="margin-top: 48px;">Source: <code>EP_Canonical_Definitions_For_Cursor_v2_with_Legend.xlsx</code> (README, DATA_DICTIONARY, ABBREVIATIONS_LEGEND). For developers: see also <a href="/design.html">Design Doc</a> and <a href="/entity-diagram.html">Entity Diagram</a>.</p>
+  </div>
+</body>
+</html>

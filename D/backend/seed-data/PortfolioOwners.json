@@ -1,0 +1,87 @@
+[
+  {
+    "portfolioOwnerCode": "Agency",
+    "portfolioOwnerName": "Agency (portfolio owner not specified)",
+    "ownerTypeTypical": "Agency"
+  },
+  {
+    "portfolioOwnerCode": "CAB",
+    "portfolioOwnerName": "Central Agencies Board / Cabinet Office (as provided: CAB)",
+    "ownerTypeTypical": "Ministry/Office"
+  },
+  {
+    "portfolioOwnerCode": "EDU",
+    "portfolioOwnerName": "Ministry of Education",
+    "ownerTypeTypical": "Ministry/Office"
+  },
+  {
+    "portfolioOwnerCode": "MAG",
+    "portfolioOwnerName": "Ministry of the Attorney General",
+    "ownerTypeTypical": "Ministry/Office"
+  },
+  {
+    "portfolioOwnerCode": "MCCSS",
+    "portfolioOwnerName": "Ministry of Children, Community and Social Services",
+    "ownerTypeTypical": "Ministry/Office"
+  },
+  {
+    "portfolioOwnerCode": "MCURES",
+    "portfolioOwnerName": "MCU-related label used in source (confirm exact owner)",
+    "ownerTypeTypical": "Ministry/Office"
+  },
+  {
+    "portfolioOwnerCode": "MECP",
+    "portfolioOwnerName": "Ministry of the Environment, Conservation and Parks",
+    "ownerTypeTypical": "Ministry/Office"
+  },
+  {
+    "portfolioOwnerCode": "MLITSD",
+    "portfolioOwnerName": "Ministry of Labour, Immigration, Training and Skills Development",
+    "ownerTypeTypical": "Ministry/Office"
+  },
+  {
+    "portfolioOwnerCode": "MMAH",
+    "portfolioOwnerName": "Ministry of Municipal Affairs and Housing",
+    "ownerTypeTypical": "Ministry/Office"
+  },
+  {
+    "portfolioOwnerCode": "MNR",
+    "portfolioOwnerName": "Ministry of Natural Resources",
+    "ownerTypeTypical": "Ministry/Office"
+  },
+  {
+    "portfolioOwnerCode": "MOF",
+    "portfolioOwnerName": "Ministry of Finance",
+    "ownerTypeTypical": "Ministry/Office"
+  },
+  {
+    "portfolioOwnerCode": "MOH",
+    "portfolioOwnerName": "Ministry of Health",
+    "ownerTypeTypical": "Ministry/Office"
+  },
+  {
+    "portfolioOwnerCode": "MPBSDP",
+    "portfolioOwnerName": "Ministry of Public and Business Service Delivery and Procurement",
+    "ownerTypeTypical": "Ministry/Office"
+  },
+  {
+    "portfolioOwnerCode": "MSAA",
+    "portfolioOwnerName": "Ministry for Seniors and Accessibility",
+    "ownerTypeTypical": "Ministry/Office"
+  },
+  {
+    "portfolioOwnerCode": "MTCG",
+    "portfolioOwnerName": "Ministry of Tourism, Culture and Gaming (as abbreviated; confirm exact ministry title used)",
+    "ownerTypeTypical": "Ministry/Office"
+  },
+  {
+    "portfolioOwnerCode": "MTO",
+    "portfolioOwnerName": "Ministry of Transportation",
+    "ownerTypeTypical": "Ministry/Office"
+  },
+  {
+    "portfolioOwnerCode": "SOLGEN",
+    "portfolioOwnerName": "Ministry of the Solicitor General",
+    "ownerTypeTypical": "Ministry/Office"
+  }
+]

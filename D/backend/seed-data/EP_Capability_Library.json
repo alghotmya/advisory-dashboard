@@ -1,0 +1,418 @@
+[
+  {
+    "capabilityId": "CRM_CUSTOMER_PROFILE_AND_CASES",
+    "domain": "CRM",
+    "feature": "Customer Profile and Cases",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": "Native Amazon Connect"
+  },
+  {
+    "capabilityId": "CRM_INTEGRATION_WITH_EXTERNAL_CRM_SALESFORCE_ZENDESK_ETC",
+    "domain": "CRM",
+    "feature": "Integration with external CRM (Salesforce, Zendesk, etc.)",
+    "Availability": "N",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CONTACT_MANAGEMENT_AND_ROUTING_AUTO_ATTENDANT",
+    "domain": "Contact Management and Routing",
+    "feature": "Auto Attendant",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": "No live client"
+  },
+  {
+    "capabilityId": "CONTACT_MANAGEMENT_AND_ROUTING_CIVR",
+    "domain": "Contact Management and Routing",
+    "feature": "CIVR",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": "uses AWS QnABot"
+  },
+  {
+    "capabilityId": "CONTACT_MANAGEMENT_AND_ROUTING_CALLBACKS",
+    "domain": "Contact Management and Routing",
+    "feature": "Callbacks",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CONTACT_MANAGEMENT_AND_ROUTING_DATA_DRIVEN",
+    "domain": "Contact Management and Routing",
+    "feature": "Data-driven",
+    "Availability": "N",
+    "Planned": "",
+    "Notes": "No CRM, integration yet"
+  },
+  {
+    "capabilityId": "CONTACT_MANAGEMENT_AND_ROUTING_DISPOSITION_CODES",
+    "domain": "Contact Management and Routing",
+    "feature": "Disposition Codes",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CONTACT_MANAGEMENT_AND_ROUTING_IVR",
+    "domain": "Contact Management and Routing",
+    "feature": "IVR",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CONTACT_MANAGEMENT_AND_ROUTING_PRIORITY_BASED",
+    "domain": "Contact Management and Routing",
+    "feature": "Priority-based",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CONTACT_MANAGEMENT_AND_ROUTING_QUICK_RESPONSES",
+    "domain": "Contact Management and Routing",
+    "feature": "Quick Responses",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CONTACT_MANAGEMENT_AND_ROUTING_SKILLS_BASED",
+    "domain": "Contact Management and Routing",
+    "feature": "Skills-based",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CONTACT_MANAGEMENT_AND_ROUTING_VOICEMAILS",
+    "domain": "Contact Management and Routing",
+    "feature": "Voicemails",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CUSTOMER_FEEDBACK_AND_QUALITY_ASSURANCE_QUALITY_MANAGEMENT_EVALUATION_FORMS",
+    "domain": "Customer Feedback and Quality Assurance",
+    "feature": "Quality Management (Evaluation Forms)",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CUSTOMER_FEEDBACK_AND_QUALITY_ASSURANCE_REPORTING_AND_ANALYTICS",
+    "domain": "Customer Feedback and Quality Assurance",
+    "feature": "Reporting and Analytics",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CUSTOMER_FEEDBACK_AND_QUALITY_ASSURANCE_SENTIMENT_ANALYSIS_CONTACT_LENS",
+    "domain": "Customer Feedback and Quality Assurance",
+    "feature": "Sentiment Analysis / Contact Lens",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CUSTOMER_FEEDBACK_AND_QUALITY_ASSURANCE_SURVEY",
+    "domain": "Customer Feedback and Quality Assurance",
+    "feature": "Survey",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CUSTOMER_INTERACTION_CHANNELS_MULTI_CHANNEL_OMNI_CHANNEL_CHATBOT",
+    "domain": "Customer Interaction Channels (multi-channel, omni-channel)",
+    "feature": "Chatbot",
+    "Availability": "Y",
+    "Planned": "Y",
+    "Notes": "No live client, uses AWS QnABot"
+  },
+  {
+    "capabilityId": "CUSTOMER_INTERACTION_CHANNELS_MULTI_CHANNEL_OMNI_CHANNEL_EMAIL",
+    "domain": "Customer Interaction Channels (multi-channel, omni-channel)",
+    "feature": "Email",
+    "Availability": "N",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CUSTOMER_INTERACTION_CHANNELS_MULTI_CHANNEL_OMNI_CHANNEL_FAX_INBOUND_EMAIL",
+    "domain": "Customer Interaction Channels (multi-channel, omni-channel)",
+    "feature": "Fax (Inbound Email)",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": "ARB set Dec 2025"
+  },
+  {
+    "capabilityId": "CUSTOMER_INTERACTION_CHANNELS_MULTI_CHANNEL_OMNI_CHANNEL_LIVE_CHAT",
+    "domain": "Customer Interaction Channels (multi-channel, omni-channel)",
+    "feature": "Live Chat",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CUSTOMER_INTERACTION_CHANNELS_MULTI_CHANNEL_OMNI_CHANNEL_OUTREACH_CAMPAIGN",
+    "domain": "Customer Interaction Channels (multi-channel, omni-channel)",
+    "feature": "Outreach Campaign",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": "No active client"
+  },
+  {
+    "capabilityId": "CUSTOMER_INTERACTION_CHANNELS_MULTI_CHANNEL_OMNI_CHANNEL_SMS",
+    "domain": "Customer Interaction Channels (multi-channel, omni-channel)",
+    "feature": "SMS",
+    "Availability": "N",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CUSTOMER_INTERACTION_CHANNELS_MULTI_CHANNEL_OMNI_CHANNEL_SOCIAL_MEDIA",
+    "domain": "Customer Interaction Channels (multi-channel, omni-channel)",
+    "feature": "Social Media",
+    "Availability": "N",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CUSTOMER_INTERACTION_CHANNELS_MULTI_CHANNEL_OMNI_CHANNEL_VIDEO_CHAT",
+    "domain": "Customer Interaction Channels (multi-channel, omni-channel)",
+    "feature": "Video Chat",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "CUSTOMER_INTERACTION_CHANNELS_MULTI_CHANNEL_OMNI_CHANNEL_VOICE",
+    "domain": "Customer Interaction Channels (multi-channel, omni-channel)",
+    "feature": "Voice",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "KMS_INTEGRATION_WITH_EXTERNAL_KMS_USING_AMAZON_Q",
+    "domain": "KMS",
+    "feature": "Integration with external KMS using Amazon Q",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "REPORTING_AND_ANALYTICS_AGENT_PERFORMANCE_METRICS",
+    "domain": "Reporting and Analytics",
+    "feature": "Agent performance metrics",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "REPORTING_AND_ANALYTICS_CONTACT_RECORDINGS_AND_PLAYBACK",
+    "domain": "Reporting and Analytics",
+    "feature": "Contact recordings and playback",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "REPORTING_AND_ANALYTICS_CUSTOMER_INTERACTION_ANALYTICS",
+    "domain": "Reporting and Analytics",
+    "feature": "Customer interaction analytics",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "REPORTING_AND_ANALYTICS_CUSTOMIZABLE_REPORTS",
+    "domain": "Reporting and Analytics",
+    "feature": "Customizable reports",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "REPORTING_AND_ANALYTICS_HISTORICAL_REPORTING",
+    "domain": "Reporting and Analytics",
+    "feature": "Historical reporting",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "REPORTING_AND_ANALYTICS_INTEGRATION_WITH_ODP",
+    "domain": "Reporting and Analytics",
+    "feature": "Integration with ODP",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "REPORTING_AND_ANALYTICS_QUEUE_AND_TRAFFIC_DASHBOARDS",
+    "domain": "Reporting and Analytics",
+    "feature": "Queue and traffic dashboards",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "REPORTING_AND_ANALYTICS_REAL_TIME_DASHBOARDS",
+    "domain": "Reporting and Analytics",
+    "feature": "Real time dashboards",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "REPORTING_AND_ANALYTICS_SENTIMENT_ANALYSIS_CONTACT_LENS",
+    "domain": "Reporting and Analytics",
+    "feature": "Sentiment Analysis / Contact Lens",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "REPORTING_AND_ANALYTICS_TRANSCRIPTS_TRANSLATIONS",
+    "domain": "Reporting and Analytics",
+    "feature": "Transcripts / Translations",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": "Voicemail / Survey feedback transcripts and translation"
+  },
+  {
+    "capabilityId": "REPORTING_AND_ANALYTICS_VISUAL_DATA_REPRESENTATION",
+    "domain": "Reporting and Analytics",
+    "feature": "Visual data representation",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "SYSTEM_INTEGRATION_AND_INTEROPERABILITY_BACKEND_INTEGRATION",
+    "domain": "System Integration and Interoperability",
+    "feature": "Backend Integration",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "SYSTEM_INTEGRATION_AND_INTEROPERABILITY_INTEGRATION_WITH_EXTERNAL_SYSTEMS_CRM_KM",
+    "domain": "System Integration and Interoperability",
+    "feature": "Integration with external systems (CRM, KMS, etc)",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "TASK_MANAGEMENT_AUTOMATED_TASK_CREATION_POC",
+    "domain": "Task Management",
+    "feature": "Automated Task Creation (POC?)",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "TASK_MANAGEMENT_INTEGRATION_WITH_EXTERNAL_SYSTEMS",
+    "domain": "Task Management",
+    "feature": "Integration with external systems",
+    "Availability": "N",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "TASK_MANAGEMENT_NOTIFICATIONS_AND_ALERTS",
+    "domain": "Task Management",
+    "feature": "Notifications and alerts",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "TASK_MANAGEMENT_TASK_TEMPLATES",
+    "domain": "Task Management",
+    "feature": "Task Templates",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "TASK_MANAGEMENT_TRACKING_AND_MONITORING",
+    "domain": "Task Management",
+    "feature": "Tracking and Monitoring",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "WORKFORCE_MANAGEMENT_AGENT_SELF_SERVICE_PORTAL",
+    "domain": "Workforce Management",
+    "feature": "Agent Self-Service Portal",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "WORKFORCE_MANAGEMENT_CAPACITY_PLANNING",
+    "domain": "Workforce Management",
+    "feature": "Capacity Planning",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "WORKFORCE_MANAGEMENT_FORECASTING",
+    "domain": "Workforce Management",
+    "feature": "Forecasting",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "WORKFORCE_MANAGEMENT_PERFORMANCE_METRICS_AND_REPORTING",
+    "domain": "Workforce Management",
+    "feature": "Performance Metrics and Reporting",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "WORKFORCE_MANAGEMENT_REAL_TIME_ADHERENCE_MONITORING",
+    "domain": "Workforce Management",
+    "feature": "Real-Time Adherence Monitoring",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "WORKFORCE_MANAGEMENT_SCHEDULE_ADHERENCE",
+    "domain": "Workforce Management",
+    "feature": "Schedule Adherence",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "WORKFORCE_MANAGEMENT_SCHEDULING",
+    "domain": "Workforce Management",
+    "feature": "Scheduling",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  },
+  {
+    "capabilityId": "WORKFORCE_MANAGEMENT_TEAM_CALENDAR_AND_TIME_OFF_REQUESTS",
+    "domain": "Workforce Management",
+    "feature": "Team Calendar and Time-Off Requests",
+    "Availability": "Y",
+    "Planned": "",
+    "Notes": ""
+  }
+]

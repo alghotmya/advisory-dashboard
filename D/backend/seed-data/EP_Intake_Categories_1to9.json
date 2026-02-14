@@ -1,0 +1,56 @@
+[
+  {
+    "epCategoryId": 1,
+    "epCategoryName": "Existing EP Capability – EP Service Work Order Requests",
+    "epCategoryDescription": "Minor updates or configuration changes within an existing EP Tenant (e.g., updates to contact flows, prompts, hours/holidays, queues, routing, telephony, numbering.). These are typically Operational Project or Work Order Requests.",
+    "otherTextRequired": false
+  },
+  {
+    "epCategoryId": 2,
+    "epCategoryName": "Existing EP Capability – Adding a New Experience / LOB / Channel",
+    "epCategoryDescription": "Add a new Line of Business (LOB) / a new Experience, or expand channels (e.g., adding chat, SMS, or tasks) within the current EP Tenant using existing EP capabilities.",
+    "otherTextRequired": false
+  },
+  {
+    "epCategoryId": 3,
+    "epCategoryName": "Existing EP Capability – New EP Tenant Onboarding",
+    "epCategoryDescription": "Onboarding a new EP Tenant onto the platform using established EP capabilities, standards, and patterns. Includes environment setup, governance alignment, and foundational EP onboarding activities.",
+    "otherTextRequired": false
+  },
+  {
+    "epCategoryId": 4,
+    "epCategoryName": "Strategy / Transformation / Modern or Emerging Technology",
+    "epCategoryDescription": "Requests related to strategic planning, technology modernization, enterprise transformation, TB/MBC submissions, multi-year SRP initiatives, or evaluation of new/emerging technology capabilities that could extend or reshape EP’s long-term technology roadmap.",
+    "otherTextRequired": false
+  },
+  {
+    "epCategoryId": 5,
+    "epCategoryName": "Existing EP Capability – EP Enhancement",
+    "epCategoryDescription": "Requests for enhancements or improvements to existing EP capabilities (e.g., optimizing, user interface improvements, reporting, feature refinements). These generally modify 'how' existing EP functionality works rather than adding a net-new capability. Requires Assessment.",
+    "otherTextRequired": false
+  },
+  {
+    "epCategoryId": 6,
+    "epCategoryName": "New EP Capability – New Feature Enablement",
+    "epCategoryDescription": "Add net-new functionality not currently supported by EP or not yet adopted (e.g., new platform capabilities, modules, new Amazon Connect-native capabilities, or capabilities to be added to the EP Technology Roadmap).",
+    "otherTextRequired": false
+  },
+  {
+    "epCategoryId": 7,
+    "epCategoryName": "Integration",
+    "epCategoryDescription": "New or updated integrations between EP/Amazon Connect and external systems (e.g., CRM, Case Management, API Gateway/data exchange or other enterprise applications).",
+    "otherTextRequired": false
+  },
+  {
+    "epCategoryId": 8,
+    "epCategoryName": "Reporting, Analytics and Data",
+    "epCategoryDescription": "Ontario Data Platform (ODP) and Amazon Web Services (AWS) reporting, analytics, data processing, or insights (e.g., dashboards, Contact Lens analytics, operational reporting, data exports, data retention, or BI integration). Includes improvements to existing reporting or requests for new data outputs or analytical capabilities.",
+    "otherTextRequired": false
+  },
+  {
+    "epCategoryId": 9,
+    "epCategoryName": "Other / Non-EP Intake (Free Text)",
+    "epCategoryDescription": "Use when the intake does not fit Categories 1–8 (e.g., training, knowledge management, change communications, enablement, automation outside EP scope). Requires free-text description.",
+    "otherTextRequired": true
+  }
+]

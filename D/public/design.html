@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System of Record – Detailed Design | Advisory Command Tower</title>
+  <style>
+    :root {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      color: #0f172a;
+      background: #f4f6fb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f4f6fb; }
+    .doc { max-width: 900px; margin: 0 auto; padding: 40px 24px 60px; }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; color: #0f172a; }
+    h2 { font-size: 1.35rem; margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; color: #1e293b; }
+    h3 { font-size: 1.1rem; margin: 24px 0 10px; color: #334155; }
+    p { margin: 0 0 12px; color: #475569; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; font-weight: 600; color: #64748b; margin: 0 0 4px; }
+    .lead { font-size: 1.05rem; color: #475569; margin-bottom: 24px; }
+    ul, ol { margin: 0 0 16px; padding-left: 1.4rem; color: #475569; }
+    li { margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(15,23,42,0.06); }
+    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f1f5f9; font-weight: 600; color: #334155; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    tr:last-child td { border-bottom: none; }
+    .card { background: #fff; border-radius: 16px; padding: 24px; margin: 20px 0; box-shadow: 0 10px 30px rgba(15,23,42,0.08); }
+    .card h3 { margin-top: 0; }
+    .sipoc-table { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin: 24px 0; font-size: 0.85rem; }
+    .sipoc-cell { padding: 16px; border: 1px solid #e2e8f0; background: #fff; }
+    .sipoc-cell:first-child { border-radius: 12px 0 0 12px; background: #f8fafc; font-weight: 600; }
+    .sipoc-cell:last-child { border-radius: 0 12px 12px 0; background: #f8fafc; font-weight: 600; }
+    .journey-step { display: flex; gap: 16px; margin: 12px 0; padding: 12px 16px; background: #f8fafc; border-radius: 10px; border-left: 4px solid #1d4ed8; }
+    .journey-num { font-weight: 700; color: #1d4ed8; min-width: 24px; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.88em; }
+    .toc { background: #fff; border-radius: 12px; padding: 20px 24px; margin-bottom: 32px; box-shadow: 0 4px 20px rgba(15,23,42,0.06); }
+    .toc a { color: #1d4ed8; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .toc ul { list-style: none; padding-left: 0; margin: 0; }
+    .toc li { margin: 8px 0; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .badge-entity { background: #dcfce7; color: #166534; }
+    .badge-api { background: #dbeafe; color: #1d4ed8; }
+    .badge-db { background: #fef3c7; color: #92400e; }
+    .ref { font-size: 0.85rem; color: #64748b; margin-top: 8px; }
+    .doc-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 0 16px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
+    .doc-nav a { color: #1d4ed8; text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+    .doc-nav a:hover { text-decoration: underline; }
+    .doc-nav span { color: #94a3b8; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <nav class="doc-nav" aria-label="Documentation navigation">
+      <a href="/docs.html">Documentation</a>
+      <span>·</span>
+      <a href="/design.html">Design Doc</a>
+      <span>·</span>
+      <a href="/user-guide.html">User Guide</a>
+      <span>·</span>
+      <a href="/entity-diagram.html">Entity Diagram</a>
+      <span>·</span>
+      <a href="/faq.html">FAQ</a>
+      <span>·</span>
+      <a href="/">Dashboard</a>
+    </nav>
+    <p class="eyebrow">Advisory Command Tower · System of Record</p>
+    <h1>Detailed Design Document</h1>
+    <p class="lead">Canonical System of Record for EP (Engagement Platform) tenants at the <strong>Program Area / LoB</strong> level. This document defines requirements, core entities, APIs, high-level and deep-dive design, plus Lean Six Sigma views (SIPOC, user journeys) for developers.</p>
+
+    <nav class="toc" aria-label="Table of contents">
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#what">1) What the solution represents</a></li>
+        <li><a href="#requirements">2) Requirements</a></li>
+        <li><a href="#entities">3) Core entities</a></li>
+        <li><a href="#api">4) API & Lambda</a></li>
+        <li><a href="#hld">5) High-level design</a></li>
+        <li><a href="#deepdive">6) Deep dive – database & logic</a></li>
+        <li><a href="#sipoc">7) SIPOC (Lean Six Sigma)</a></li>
+        <li><a href="#journeys">8) User journeys</a></li>
+        <li><a href="#mvp">9) MVP scope</a></li>
+      </ul>
+    </nav>
+
+    <!-- 1) What the solution represents -->
+    <section id="what" class="card">
+      <h2>1) What the solution represents</h2>
+      <p><strong>Atomic unit = LoB (Program Area) Profile.</strong> The model treats each Program Area / LoB as the real “customer unit”: contact centre operations, EP tenant capabilities, pain points, intakes, and adoption/outcomes are measured at this level.</p>
+      <p><strong>Hierarchy:</strong> Ministry → LoB (Program Area) → EP Tenant Adoption + Capabilities + Intakes + Artifacts.</p>
+      <p><strong>Advisory loop (customer success):</strong> Discover → Assess → Recommend → Roadmap → Track delivery → Measure outcomes → Repeat. Reportable up (cluster/ministry/board) and usable down (per LoB).</p>
+      <p class="ref">Reference: <code>EP_Canonical_Definitions_For_Cursor_v2_with_Legend.xlsx</code> – canonical LoB profiles, clusters, EP statuses, intake categories (1–9), capability library.</p>
+    </section>
+
+    <!-- 2) Requirements -->
+    <section id="requirements" class="card">
+      <h2>2) Requirements</h2>
+      <h3>Functional</h3>
+      <ul>
+        <li>Maintain one canonical row per LoB (no duplicates, no conflicting names).</li>
+        <li>Support delivery group types: <code>CLUSTER</code> (8 clusters) and <code>ENTERPRISE_DIVISION</code> (ITS).</li>
+        <li>Track EP adoption status + go-live/target dates per LoB.</li>
+        <li>Manage intake pipeline with 9 categories (1–8 + Category 9 “Other / Non-EP Intake” with free text).</li>
+        <li>Maintain capability library and LoB × Capability state (seed from <code>LoB_Capability_Seed</code>).</li>
+        <li>Support document types (BRD, SRD, SSD, SOW, etc.) and link artifacts to LoBs/intakes.</li>
+        <li>Provide LoB Directory (filter by ministry/cluster/ServiceOntario/EP status).</li>
+        <li>Provide LoB Profile (EP status, dates, capability checklist, intakes).</li>
+        <li>Provide Intake Pipeline (category 1–9, status, priority, due dates, DEEP gate).</li>
+        <li>Provide Board Rollup Dashboard (need score + adoption snapshot).</li>
+      </ul>
+      <h3>Non-functional</h3>
+      <ul>
+        <li>Data normalized for consistent reporting and governance.</li>
+        <li>UI dropdowns and guardrails driven by reference data (no hardcoded codes).</li>
+        <li>Traceability: sources and artifacts linked to LoBs and intakes.</li>
+      </ul>
+    </section>
+
+    <!-- 3) Core entities -->
+    <section id="entities" class="card">
+      <h2>3) Core entities</h2>
+      <table>
+        <thead>
+          <tr><th>Entity</th><th>Description</th><th>Source / seed</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="badge badge-entity">LoB Profile</span></td><td>One row per LoB: ministry, delivery group (cluster vs ITS), ServiceOntario, EP status, go-live/target dates.</td><td><code>LoBs_Canonical</code></td></tr>
+          <tr><td><span class="badge badge-entity">Ministry</span></td><td>Portfolio owner; hierarchy roll-up.</td><td>Reference sheet</td></tr>
+          <tr><td><span class="badge badge-entity">Delivery Group</span></td><td><code>CLUSTER</code> (8 clusters) or <code>ENTERPRISE_DIVISION</code> (ITS).</td><td>Reference sheet</td></tr>
+          <tr><td><span class="badge badge-entity">Capability Library</span></td><td>EP “puzzle pieces” (voice, chat, callbacks, sentiment, ODP, WFM, etc.).</td><td>Capability reference</td></tr>
+          <tr><td><span class="badge badge-entity">LoB Capability State</span></td><td>Which capabilities each LoB has adopted.</td><td><code>LoB_Capability_Seed</code></td></tr>
+          <tr><td><span class="badge badge-entity">Intake Item</span></td><td>Single intake: category (1–9), status, priority, due date, DEEP gate, free text for Category 9.</td><td>User-created</td></tr>
+          <tr><td><span class="badge badge-entity">Document / Artifact</span></td><td>BRD, SRD, SSD, SOW, etc.; linked to LoB or intake.</td><td>Document type reference</td></tr>
+        </tbody>
+      </table>
+      <h3>Intake categories (1–9)</h3>
+      <p>Categories 1–8: EP-related. <strong>Category 9 = Other / Non-EP Intake (free text required)</strong> – training, knowledge, automation, process design, etc.</p>
+    </section>
+
+    <!-- 4) API & Lambda -->
+    <section id="api" class="card">
+      <h2>4) API & Lambda</h2>
+      <h3>REST API (API Gateway + Lambda)</h3>
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Path</th><th>Purpose</th><th>Lambda</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GET</td><td><code>/lobs</code></td><td>LoB directory (filter: ministry, cluster, SO, EP status)</td><td><code>ListLoBs</code></td></tr>
+          <tr><td>GET</td><td><code>/lobs/:id</code></td><td>LoB profile + capabilities + intakes</td><td><code>GetLoBProfile</code></td></tr>
+          <tr><td>PUT</td><td><code>/lobs/:id</code></td><td>Update LoB (status, dates, capability state)</td><td><code>UpdateLoB</code></td></tr>
+          <tr><td>GET</td><td><code>/intakes</code></td><td>Intake pipeline (filter: category, status, LoB)</td><td><code>ListIntakes</code></td></tr>
+          <tr><td>POST</td><td><code>/intakes</code></td><td>Create intake (category 1–9)</td><td><code>CreateIntake</code></td></tr>
+          <tr><td>PUT</td><td><code>/intakes/:id</code></td><td>Update intake (status, priority, DEEP gate)</td><td><code>UpdateIntake</code></td></tr>
+          <tr><td>GET</td><td><code>/board</code></td><td>Board rollup (need score, adoption snapshot)</td><td><code>GetBoardRollup</code></td></tr>
+          <tr><td>GET</td><td><code>/reference/ministries</code></td><td>Ministry list (dropdown)</td><td><code>GetReference</code></td></tr>
+          <tr><td>GET</td><td><code>/reference/capabilities</code></td><td>Capability library (dropdown)</td><td><code>GetReference</code></td></tr>
+          <tr><td>GET</td><td><code>/reference/intake-categories</code></td><td>Intake categories 1–9</td><td><code>GetReference</code></td></tr>
+        </tbody>
+      </table>
+      <h3>Lambda functions (summary)</h3>
+      <ul>
+        <li><strong>ListLoBs</strong> – Query DynamoDB by ministry/cluster/EP status (GSI); return normalized list.</li>
+        <li><strong>GetLoBProfile</strong> – Get LoB + related capability state + intakes (single-table query patterns).</li>
+        <li><strong>UpdateLoB</strong> – Update LoB item; optionally update capability state items.</li>
+        <li><strong>ListIntakes</strong> – Query by category, status, or LoB (GSI).</li>
+        <li><strong>CreateIntake / UpdateIntake</strong> – Write intake item; Category 9 requires free-text field.</li>
+        <li><strong>GetBoardRollup</strong> – Aggregate need score + adoption counts (query + compute or pre-aggregated view).</li>
+        <li><strong>GetReference</strong> – Return reference data (ministries, capabilities, intake categories) for UI dropdowns.</li>
+      </ul>
+    </section>
+
+    <!-- 5) High-level design -->
+    <section id="hld" class="card">
+      <h2>5) High-level design</h2>
+      <p><strong>Layers:</strong></p>
+      <ul>
+        <li><strong>Presentation:</strong> Advisory Dashboard (Angular/Vite app) – LoB Directory, LoB Profile, Intake Pipeline, Board Rollup.</li>
+        <li><strong>API:</strong> API Gateway (REST) – routes to Lambda.</li>
+        <li><strong>Business logic:</strong> Lambda functions – validation, scoring (capability gap, intake pressure, risk, need score), aggregation.</li>
+        <li><strong>Data:</strong> DynamoDB single table – LoB, capability state, intake, reference entities; GSIs for filter/query patterns.</li>
+        <li><strong>Reference data:</strong> Seed from Excel (<code>LoBs_Canonical</code>, <code>LoB_Capability_Seed</code>, intake categories, document types) – ingested once + updated via API or admin.</li>
+      </ul>
+      <p><strong>Flow:</strong> User → Dashboard → API Gateway → Lambda → DynamoDB. Lambda reads/writes normalized entities and reference data; UI uses reference endpoints for dropdowns and guardrails.</p>
+    </section>
+
+    <!-- 6) Deep dive – database & logic -->
+    <section id="deepdive" class="card">
+      <h2>6) Deep dive – database & logic</h2>
+      <h3>Database layer (DynamoDB single-table)</h3>
+      <p><strong>Item shapes (PK/SK convention):</strong></p>
+      <table>
+        <thead>
+          <tr><th>Entity</th><th>PK</th><th>SK</th><th>Attributes (examples)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>LoB</td><td><code>LOB#&lt;id&gt;</code></td><td><code>PROFILE</code></td><td>ministryId, deliveryGroupType, deliveryGroupId, serviceOntario, epStatus, goLiveDate, targetDate, name</td></tr>
+          <tr><td>LoB capability</td><td><code>LOB#&lt;id&gt;</code></td><td><code>CAP#&lt;capabilityId&gt;</code></td><td>adoptedAt, notes</td></tr>
+          <tr><td>Intake</td><td><code>INTAKE#&lt;id&gt;</code></td><td><code>METADATA</code></td><td>lobId, category (1–9), status, priority, dueDate, deepGate, freeText (required if category=9)</td></tr>
+          <tr><td>Ministry (reference)</td><td><code>REF#MINISTRY</code></td><td><code>&lt;id&gt;</code></td><td>name, code</td></tr>
+          <tr><td>Capability (reference)</td><td><code>REF#CAPABILITY</code></td><td><code>&lt;id&gt;</code></td><td>name, code, group</td></tr>
+          <tr><td>Intake category (reference)</td><td><code>REF#INTAKE_CATEGORY</code></td><td><code>&lt;1..9&gt;</code></td><td>label, requiresFreeText (true for 9)</td></tr>
+        </tbody>
+      </table>
+      <p><strong>GSIs (query patterns):</strong></p>
+      <ul>
+        <li><strong>GSI1:</strong> ministryId + epStatus → LoB directory by ministry and EP status.</li>
+        <li><strong>GSI2:</strong> deliveryGroupType + deliveryGroupId → LoB by cluster/division.</li>
+        <li><strong>GSI3:</strong> lobId + category → Intakes by LoB and category.</li>
+        <li><strong>GSI4:</strong> status + dueDate → Intake pipeline by status and due date.</li>
+      </ul>
+      <h3>Logic layer</h3>
+      <ul>
+        <li><strong>Advisory loop:</strong> Baseline LoB (EP status, capability set) → Discover (pain points, artifacts) → Assess (gap score, intake pressure, risk, need score) → Recommend (capability add-ons, integrations) → Roadmap (now/next/later, DEEP gate) → Report up (board/cluster/ministry).</li>
+        <li><strong>Scoring:</strong> Capability gap score (adopted vs relevant), intake pressure score (count/priority), risk score (e.g. overdue, high priority), overall Need Score for prioritization.</li>
+        <li><strong>Validation:</strong> Category 9 intakes require free text; reference IDs (ministry, capability, category) validated against reference table.</li>
+      </ul>
+    </section>
+
+    <!-- 7) SIPOC -->
+    <section id="sipoc" class="card">
+      <h2>7) SIPOC (Lean Six Sigma)</h2>
+      <p>Suppliers → Inputs → Process → Outputs → Customers.</p>
+      <div class="sipoc-table">
+        <div class="sipoc-cell">Suppliers</div>
+        <div class="sipoc-cell">Inputs</div>
+        <div class="sipoc-cell">Process</div>
+        <div class="sipoc-cell">Outputs</div>
+        <div class="sipoc-cell">Customers</div>
+        <div class="sipoc-cell">Ministries; Delivery groups (clusters/ITS); EP program; ServiceOntario; Advisory/CS team</div>
+        <div class="sipoc-cell">LoB profiles; EP status &amp; dates; capability matrix; intake requests (cat 1–9); artifacts (BRD/SRD/SOW); reference data (Excel seed)</div>
+        <div class="sipoc-cell">Normalize LoBs (one row per LoB); Ingest &amp; validate reference data; Capture intakes with category &amp; DEEP gate; Assess (gap, pressure, risk, need score); Recommend &amp; roadmap; Roll up for board/cluster/ministry</div>
+        <div class="sipoc-cell">Canonical LoB directory; LoB profiles with capability state; Intake pipeline (1–9); Board rollup dashboard; Traceable artifacts &amp; decisions</div>
+        <div class="sipoc-cell">Advisory/CS leads; Ministry owners; Board; Cluster/ITS delivery; EP program governance</div>
+      </div>
+    </section>
+
+    <!-- 8) User journeys -->
+    <section id="journeys" class="card">
+      <h2>8) User journeys</h2>
+      <h3>Journey 1: Advisory lead – “See who needs help and why”</h3>
+      <div class="journey-step"><span class="journey-num">1</span> Open Board Rollup Dashboard → see need score + adoption snapshot.</div>
+      <div class="journey-step"><span class="journey-num">2</span> Filter by cluster or ministry → identify LoBs with high need score or at-risk.</div>
+      <div class="journey-step"><span class="journey-num">3</span> Open LoB Profile → view EP status, capability gaps, intakes, linked artifacts.</div>
+      <div class="journey-step"><span class="journey-num">4</span> Add recommendation or update roadmap (now/next/later); attach artifact if needed.</div>
+      <h3>Journey 2: Delivery / cluster – “Manage intake pipeline”</h3>
+      <div class="journey-step"><span class="journey-num">1</span> Open Intake Pipeline → filter by category (1–9) or status.</div>
+      <div class="journey-step"><span class="journey-num">2</span> Create new intake (select category; for Category 9, enter free text).</div>
+      <div class="journey-step"><span class="journey-num">3</span> Set priority, due date, DEEP gate; link to LoB.</div>
+      <div class="journey-step"><span class="journey-num">4</span> Update status as work progresses; view in LoB Profile.</div>
+      <h3>Journey 3: Ministry / portfolio – “Portfolio adoption progress”</h3>
+      <div class="journey-step"><span class="journey-num">1</span> Open LoB Directory → filter by ministry (and optionally cluster, ServiceOntario, EP status).</div>
+      <div class="journey-step"><span class="journey-num">2</span> Click LoB → LoB Profile: EP status, go-live/target dates, capability checklist.</div>
+      <div class="journey-step"><span class="journey-num">3</span> See intakes and artifacts for that LoB; roll-up view available from Board.</div>
+    </section>
+
+    <!-- 9) MVP scope -->
+    <section id="mvp" class="card">
+      <h2>9) MVP scope</h2>
+      <h3>MVP pages</h3>
+      <ol>
+        <li><strong>LoB Directory</strong> – Filter by ministry / cluster / ServiceOntario / EP status.</li>
+        <li><strong>LoB Profile</strong> – EP status + dates + capability checklist + intakes.</li>
+        <li><strong>Intake Pipeline</strong> – Category 1–9, status, priority, due dates, DEEP gate.</li>
+        <li><strong>Board Rollup Dashboard</strong> – Need score + adoption snapshot.</li>
+      </ol>
+      <h3>MVP database entities</h3>
+      <ul>
+        <li>LoB Profile (from <code>LoBs_Canonical</code>).</li>
+        <li>Capability Library + LoB Capability State (seed from <code>LoB_Capability_Seed</code>).</li>
+        <li>Intake Items (category 1–9).</li>
+        <li>Document links (doc type reference).</li>
+      </ul>
+      <p class="ref">Implementation: DynamoDB single-table item shapes (PK/SK), GSIs, query patterns per screen; REST API contract; route/components structure tied to entities above. Seed from <code>EP_Canonical_Definitions_For_Cursor_v2_with_Legend.xlsx</code>.</p>
+    </section>
+
+    <p style="margin-top: 48px; font-size: 0.85rem; color: #94a3b8;">Advisory Command Tower · System of Record · Detailed Design · For developer reference. Revise as implementation evolves.</p>
+  </div>
+</body>
+</html>

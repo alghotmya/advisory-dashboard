@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ | Advisory Command Tower</title>
+  <style>
+    :root { font-family: "Inter", system-ui, sans-serif; line-height: 1.6; color: #0f172a; background: #f4f6fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f4f6fb; }
+    .doc { max-width: 820px; margin: 0 auto; padding: 40px 24px 60px; }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; color: #0f172a; }
+    h2 { font-size: 1.35rem; margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; color: #1e293b; }
+    p, li { margin: 0 0 10px; color: #475569; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; font-weight: 600; color: #64748b; margin: 0 0 4px; }
+    .lead { font-size: 1.05rem; color: #475569; margin-bottom: 28px; }
+    .doc-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 0 16px; margin-bottom: 24px; border-bottom: 1px solid #e2e8f0; }
+    .doc-nav a { color: #1d4ed8; text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+    .doc-nav a:hover { text-decoration: underline; }
+    .doc-nav span { color: #94a3b8; font-size: 0.9rem; }
+    .faq-list { list-style: none; padding: 0; margin: 0; }
+    .faq-list li { margin: 0 0 20px; padding: 0; }
+    .faq-q { font-weight: 600; font-size: 1.05rem; color: #1e293b; margin-bottom: 8px; padding-left: 0; }
+    .faq-a { padding-left: 0; color: #475569; margin: 0 0 0 0; }
+    .faq-a a { color: #1d4ed8; text-decoration: none; }
+    .faq-a a:hover { text-decoration: underline; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.88em; }
+    .card { background: #fff; border-radius: 16px; padding: 24px; margin: 20px 0; box-shadow: 0 10px 30px rgba(15,23,42,0.08); }
+    .card h2 { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <nav class="doc-nav" aria-label="Documentation navigation">
+      <a href="/docs.html">Documentation</a>
+      <span>·</span>
+      <a href="/design.html">Design Doc</a>
+      <span>·</span>
+      <a href="/user-guide.html">User Guide</a>
+      <span>·</span>
+      <a href="/entity-diagram.html">Entity Diagram</a>
+      <span>·</span>
+      <a href="/faq.html">FAQ</a>
+      <span>·</span>
+      <a href="/">Dashboard</a>
+    </nav>
+    <p class="eyebrow">Advisory Command Tower</p>
+    <h1>Frequently Asked Questions</h1>
+    <p class="lead">Answers about how this system was built and what each data table does. For field-level definitions, see the <a href="/user-guide.html">User Guide</a>. For architecture and API details, see the <a href="/design.html">Design Doc</a>.</p>
+
+    <section class="card" id="system">
+      <h2>About the system build</h2>
+      <ul class="faq-list">
+        <li>
+          <div class="faq-q">What is the Advisory Command Tower?</div>
+          <div class="faq-a">It’s a canonical <strong>System of Record</strong> for an Advisory / Customer Success “command tower” focused on EP (Engagement Platform) tenants at the <strong>Program Area / LoB</strong> level. It normalizes your world into one hierarchy (Ministry → LoB → EP adoption, capabilities, intakes), defines reference vocabularies for the database and UI, and supports the advisory loop: Discover → Assess → Recommend → Roadmap → Track → Measure.</div>
+        </li>
+        <li>
+          <div class="faq-q">How was this system built?</div>
+          <div class="faq-a"><strong>Frontend:</strong> Vite + TypeScript; single-page app (Advisory Dashboard). <strong>Backend (planned):</strong> AWS API Gateway, Lambda, DynamoDB. <strong>Reference data:</strong> Canonical Excel workbook (<code>EP_Canonical_Definitions_For_Cursor_v2_with_Legend.xlsx</code>) is the source of truth for LoBs, clusters, ministries, intake categories, capability library, and document types. The app and APIs are designed to seed from and stay aligned with that workbook.</div>
+        </li>
+        <li>
+          <div class="faq-q">Why is the “atomic unit” the LoB (Program Area) and not the ministry?</div>
+          <div class="faq-a">The contact centre actually operates at the <strong>Program Area / LoB</strong> level: that’s where EP tenant capabilities are chosen, pain points and intakes originate, and adoption and outcomes are measured. So the database and advisory loop are built around one row per LoB, with ministry and delivery group (cluster/ITS) as attributes. That way you can report up (cluster/ministry/board) and work down (per LoB).</div>
+        </li>
+        <li>
+          <div class="faq-q">What is the advisory loop?</div>
+          <div class="faq-a">The repeatable customer-success flow: <strong>Discover</strong> (pain points, constraints, artifacts) → <strong>Assess</strong> (capability gap, intake pressure, risk, need score) → <strong>Recommend</strong> (capability add-ons, integrations, enablement) → <strong>Roadmap</strong> (now/next/later, DEEP gate) → <strong>Track delivery</strong> → <strong>Measure outcomes</strong> → repeat. The system is designed to support this loop with consistent intake categories, capability checklists, and roll-up reporting.</div>
+        </li>
+        <li>
+          <div class="faq-q">Where does the data come from?</div>
+          <div class="faq-a">Canonical data comes from the Excel workbook. Tables like <code>LoBs_Canonical</code>, <code>PortfolioOwners</code>, <code>Clusters_and_ITS</code>, <code>EP_Intake_Categories_1to9</code>, <code>EP_Capability_Library</code>, <code>LoB_Capability_Seed</code>, and <code>Document_Types</code> are defined there. The app uses them to drive dropdowns, validation, and seed the database. Intake items and artifact links are created by users in the app and stored in the backend.</div>
+        </li>
+        <li>
+          <div class="faq-q">How do I run the app locally?</div>
+          <div class="faq-a">From the project folder: <code>npm install</code> then <code>npm run dev</code>. Open the URL shown (e.g. <code>http://localhost:5173</code>). If Node.js is installed in the parent folder (SOR), use <code>./run-dev.sh</code> from SOR or run <code>npm run dev</code> from the D folder.</div>
+        </li>
+        <li>
+          <div class="faq-q">How do I deploy the app?</div>
+          <div class="faq-a">Build: <code>npm run build</code>. Output is in <code>dist/</code>. For AWS Amplify: set build command to <code>npm ci && npm run build</code> (or <code>npm install && npm run build</code>) and publish directory to <code>dist</code>. Ensure Node version is 20.19+ or 22.12+ for Vite. See the <a href="/design.html">Design Doc</a> for Amplify and API deployment details.</div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card" id="tables">
+      <h2>About the data tables</h2>
+      <ul class="faq-list">
+        <li>
+          <div class="faq-q">What is LoBs_Canonical?</div>
+          <div class="faq-a">The main entity: <strong>one row per LoB (Program Area)</strong>. Each row has: <code>lobId</code>, <code>lobKey</code>, <code>programAreaName</code>, <code>acronym</code>, owner (<code>portfolioOwnerCode</code>, <code>portfolioOwnerName</code>), delivery group (<code>deliveryGroupType</code>, <code>deliveryGroupCode</code>, <code>deliveryGroupName</code>), <code>serviceOntarioFlag</code>, EP status (<code>epAdoptionStatus</code>), go-live/target dates, and <code>epStateSource</code>. This table eliminates duplicate or conflicting LoB names across sources.</div>
+        </li>
+        <li>
+          <div class="faq-q">What is PortfolioOwners?</div>
+          <div class="faq-a">Reference table of <strong>ministries/portfolio owners</strong>. Columns: <code>portfolioOwnerCode</code> (e.g. MAG, EDU, MOH), <code>portfolioOwnerName</code>, <code>ownerTypeTypical</code> (Ministry/Office or Agency). Used for LoB ownership and for filters/dropdowns in the UI.</div>
+        </li>
+        <li>
+          <div class="faq-q">What is Clusters_and_ITS?</div>
+          <div class="faq-a">Reference table of <strong>delivery groups</strong>: the 8 clusters (CAC, CSC, CYSSC, GSIC, HSC, JTS, LRC, LTC) and ITS. Columns: <code>deliveryGroupType</code> (<code>CLUSTER</code> or <code>ENTERPRISE_DIVISION</code>), <code>deliveryGroupCode</code>, <code>deliveryGroupName</code>, <code>isCluster</code>. Advisory approach differs for cluster vs enterprise division, so the split is explicit.</div>
+        </li>
+        <li>
+          <div class="faq-q">What is EP_State_Mapping?</div>
+          <div class="faq-a">Maps <strong>raw EP status labels</strong> (e.g. “Live”, “In-Progress”, “On-Hold”) from source lists to <strong>canonical epAdoptionStatus</strong> values: <code>LIVE</code>, <code>ONBOARDING</code>, <code>MIGRATION_WIP</code>, <code>ON_HOLD</code>, <code>NOT_ON_EP</code>, <code>DECOMMISSIONED</code>, <code>UNKNOWN</code>. Used when ingesting or normalizing data so reporting and filters use one consistent set of statuses.</div>
+        </li>
+        <li>
+          <div class="faq-q">What is EP_Capability_Library?</div>
+          <div class="faq-a">The catalog of <strong>EP “puzzle pieces”</strong> (e.g. voice, chat, callbacks, IVR, sentiment, CRM integration, WFM, ODP reporting). Columns: <code>capabilityId</code>, <code>domain</code>, <code>feature</code>, <code>Availability</code>, <code>Planned</code>, <code>Notes</code>. Drives capability checklists per LoB and gap analysis. See the <a href="/user-guide.html">User Guide</a> for full field definitions.</div>
+        </li>
+        <li>
+          <div class="faq-q">What is LoB_Capability_Seed?</div>
+          <div class="faq-a">Describes <strong>which capabilities each LoB has (or is planned to have)</strong>. One row per LoB × capability. Includes LoB identifiers, capability id, domain/feature (denormalized), and <code>currentState</code>: <code>UNKNOWN</code>, <code>ENABLED</code>, <code>NOT_ENABLED</code>, <code>PLANNED</code>, <code>BLOCKED</code>, plus <code>plannedDate</code> and <code>assessmentNotes</code>. Used to seed the database and to drive “capability gap” scoring in the advisory loop.</div>
+        </li>
+        <li>
+          <div class="faq-q">What is EP_Intake_Categories_1to9?</div>
+          <div class="faq-a">Reference table of <strong>intake categories</strong>. Categories 1–8 are EP-related (e.g. work orders, new tenant onboarding, strategy/transformation, enhancements, new capability, integration, reporting/analytics). <strong>Category 9 = Other / Non-EP Intake</strong>: training, knowledge, automation outside EP, process design, etc. Category 9 requires a free-text description. Used to classify every intake and to drive pipeline filters and reporting.</div>
+        </li>
+        <li>
+          <div class="faq-q">What is Document_Types?</div>
+          <div class="faq-a">Reference table of <strong>document/artifact types</strong> you can link to LoBs or intakes: CHARTER, BRD, SRD, SSD, SOW, MOP, CUTOVER, ROLLBACK, GO_NO_GO, TRAINING, KMS, OTHER. Used for the document register and to tag artifacts (e.g. “BRD”, “SOW”) so you can filter and trace decisions.</div>
+        </li>
+        <li>
+          <div class="faq-q">How do the tables relate to each other?</div>
+          <div class="faq-a">LoBs_Canonical is the centre: each LoB has a <code>portfolioOwnerCode</code> (→ PortfolioOwners), a <code>deliveryGroupCode</code> (→ Clusters_and_ITS), and an <code>epAdoptionStatus</code> (aligned with EP_State_Mapping). LoBs have many capability states (LoB_Capability_Seed → EP_Capability_Library) and many intakes (each intake has an <code>epCategoryId</code> → EP_Intake_Categories_1to9). Artifacts link to LoBs or intakes and have a <code>docType</code> (→ Document_Types). For a visual, see the <a href="/entity-diagram.html">Entity Diagram</a>.</div>
+        </li>
+      </ul>
+    </section>
+
+    <p style="margin-top: 32px; font-size: 0.9rem; color: #64748b;">More details: <a href="/user-guide.html">User Guide</a> (field definitions) · <a href="/design.html">Design Doc</a> (API, Lambda, DynamoDB) · <a href="/entity-diagram.html">Entity Diagram</a> · <a href="/docs.html">Documentation</a></p>
+  </div>
+</body>
+</html>

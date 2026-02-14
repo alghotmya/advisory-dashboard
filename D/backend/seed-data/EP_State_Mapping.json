@@ -1,0 +1,30 @@
+[
+  {
+    "epStateRaw": "Live",
+    "epAdoptionStatus": "LIVE"
+  },
+  {
+    "epStateRaw": "In-Progress",
+    "epAdoptionStatus": "ONBOARDING"
+  },
+  {
+    "epStateRaw": "EP Onboarding WIP",
+    "epAdoptionStatus": "ONBOARDING"
+  },
+  {
+    "epStateRaw": "Migration WIP",
+    "epAdoptionStatus": "MIGRATION_WIP"
+  },
+  {
+    "epStateRaw": "On-Hold",
+    "epAdoptionStatus": "ON_HOLD"
+  },
+  {
+    "epStateRaw": "Planned",
+    "epAdoptionStatus": "ONBOARDING"
+  },
+  {
+    "epStateRaw": "Listed",
+    "epAdoptionStatus": "NOT_ON_EP"
+  }
+]

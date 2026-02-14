@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation | Advisory Command Tower</title>
+  <style>
+    :root { font-family: "Inter", system-ui, sans-serif; line-height: 1.6; color: #0f172a; background: #f4f6fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f4f6fb; }
+    .doc { max-width: 720px; margin: 0 auto; padding: 40px 24px 60px; }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; color: #0f172a; }
+    p { margin: 0 0 12px; color: #475569; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; font-weight: 600; color: #64748b; margin: 0 0 4px; }
+    .lead { font-size: 1.05rem; color: #475569; margin-bottom: 28px; }
+    .doc-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 0; margin-bottom: 24px; border-bottom: 1px solid #e2e8f0; }
+    .doc-nav a { color: #1d4ed8; text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+    .doc-nav a:hover { text-decoration: underline; }
+    .doc-nav span { color: #94a3b8; font-size: 0.9rem; }
+    .doc-links { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+    .doc-links li { margin: 0; }
+    .doc-links a { display: flex; align-items: flex-start; gap: 16px; padding: 20px 24px; background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(15,23,42,0.08); color: #0f172a; text-decoration: none; transition: box-shadow 0.2s, transform 0.2s; }
+    .doc-links a:hover { box-shadow: 0 14px 36px rgba(15,23,42,0.12); transform: translateY(-2px); }
+    .doc-links .title { font-weight: 600; font-size: 1.1rem; margin-bottom: 4px; }
+    .doc-links .desc { font-size: 0.9rem; color: #64748b; margin: 0; }
+    .doc-links .arrow { margin-left: auto; color: #94a3b8; font-size: 1.2rem; }
+    .back { margin-top: 32px; }
+    .back a { color: #1d4ed8; text-decoration: none; font-weight: 500; }
+    .back a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <p class="eyebrow">Advisory Command Tower</p>
+    <h1>Documentation</h1>
+    <p class="lead">One place to open all docs. Use the links below for easy navigation.</p>
+
+    <nav class="doc-nav" aria-label="Documentation navigation">
+      <a href="/">Dashboard</a>
+      <span>·</span>
+      <a href="/design.html">Design Doc</a>
+      <span>·</span>
+      <a href="/user-guide.html">User Guide</a>
+      <span>·</span>
+      <a href="/entity-diagram.html">Entity Diagram</a>
+      <span>·</span>
+      <a href="/faq.html">FAQ</a>
+    </nav>
+
+    <ul class="doc-links">
+      <li>
+        <a href="/design.html">
+          <div>
+            <span class="title">Design Doc</span>
+            <p class="desc">Requirements, core entities, API & Lambda, high-level design, deep dive (DB + logic), SIPOC, user journeys, MVP scope.</p>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="/user-guide.html">
+          <div>
+            <span class="title">User Guide</span>
+            <p class="desc">README-style guide, data dictionary (definition of each field), and abbreviations legend from the canonical Excel workbook.</p>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="/entity-diagram.html">
+          <div>
+            <span class="title">Entity Diagram</span>
+            <p class="desc">Database entity-relationship diagram: LoBs_Canonical, PortfolioOwners, Clusters_and_ITS, Capability Library, Intake, Document_Types, and relationships.</p>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="/faq.html">
+          <div>
+            <span class="title">FAQ</span>
+            <p class="desc">Frequently asked questions about the system build and the different data tables (LoBs_Canonical, PortfolioOwners, Clusters_and_ITS, EP_Capability_Library, intake categories, document types, and more).</p>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+      </li>
+    </ul>
+
+    <p class="back"><a href="/">← Back to Dashboard</a></p>
+  </div>
+</body>
+</html>

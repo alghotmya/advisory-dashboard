@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database Entity Diagram | Advisory Command Tower</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root { font-family: "Inter", system-ui, sans-serif; line-height: 1.6; color: #0f172a; background: #f4f6fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f4f6fb; }
+    .doc { max-width: 100%; margin: 0 auto; padding: 40px 24px 60px; }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; color: #0f172a; }
+    h2 { font-size: 1.35rem; margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; color: #1e293b; }
+    p { margin: 0 0 12px; color: #475569; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; font-weight: 600; color: #64748b; margin: 0 0 4px; }
+    .lead { font-size: 1.05rem; color: #475569; margin-bottom: 24px; }
+    .card { background: #fff; border-radius: 16px; padding: 24px; margin: 20px 0; box-shadow: 0 10px 30px rgba(15,23,42,0.08); }
+    .mermaid-wrap { background: #fff; border-radius: 12px; padding: 24px; margin: 20px 0; overflow-x: auto; min-height: 480px; }
+    .mermaid { display: flex; justify-content: center; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.86em; }
+    .ref { font-size: 0.85rem; color: #64748b; margin-top: 16px; }
+    ul { margin: 0 0 16px; padding-left: 1.4rem; color: #475569; }
+    .doc-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 0 16px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
+    .doc-nav a { color: #1d4ed8; text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+    .doc-nav a:hover { text-decoration: underline; }
+    .doc-nav span { color: #94a3b8; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <nav class="doc-nav" aria-label="Documentation navigation">
+      <a href="/docs.html">Documentation</a>
+      <span>·</span>
+      <a href="/design.html">Design Doc</a>
+      <span>·</span>
+      <a href="/user-guide.html">User Guide</a>
+      <span>·</span>
+      <a href="/entity-diagram.html">Entity Diagram</a>
+      <span>·</span>
+      <a href="/faq.html">FAQ</a>
+      <span>·</span>
+      <a href="/">Dashboard</a>
+    </nav>
+    <p class="eyebrow">Advisory Command Tower · Database Design</p>
+    <h1>Database Entity Diagram</h1>
+    <p class="lead">Entity-relationship view of the canonical System of Record. Entities and relationships are derived from <code>EP_Canonical_Definitions_For_Cursor_v2_with_Legend.xlsx</code>. Use this with the <a href="/user-guide.html">User Guide</a> (field definitions) and <a href="/design.html">Design Doc</a> (API and DynamoDB patterns).</p>
+
+    <section class="card">
+      <h2>Entity relationship diagram</h2>
+      <p>Core entities: <strong>LoBs_Canonical</strong> (one row per Program Area), <strong>PortfolioOwners</strong> (ministry/owner), <strong>Clusters_and_ITS</strong> (delivery group), <strong>EP_Capability_Library</strong>, <strong>LoB_Capability_Seed</strong> (LoB × Capability), <strong>EP_Intake_Categories_1to9</strong>, <strong>Intake</strong> (logical: intakes per LoB with category 1–9), <strong>Document_Types</strong>, and <strong>EP_State_Mapping</strong> (raw → canonical EP status).</p>
+      <div class="mermaid-wrap">
+        <div class="mermaid">
+erDiagram
+    LoBs_Canonical ||--o{ LoB_Capability_Seed : "has"
+    LoBs_Canonical }o--|| PortfolioOwners : "portfolioOwnerCode"
+    LoBs_Canonical }o--|| Clusters_and_ITS : "deliveryGroupCode"
+    LoBs_Canonical }o--|| EP_State_Mapping : "epAdoptionStatus"
+    LoBs_Canonical ||--o{ Intake : "has"
+    EP_Capability_Library ||--o{ LoB_Capability_Seed : "capabilityId"
+    EP_Intake_Categories_1to9 ||--o{ Intake : "epCategoryId"
+    Document_Types ||--o{ Artifact : "docType"
+    LoBs_Canonical ||--o{ Artifact : "linked to"
+    Intake ||--o{ Artifact : "linked to"
+
+    LoBs_Canonical {
+        string lobId PK
+        string lobKey
+        string programAreaName
+        string acronym
+        string ownerType
+        string portfolioOwnerCode FK
+        string portfolioOwnerName
+        string deliveryGroupType
+        string deliveryGroupCode FK
+        string deliveryGroupName
+        string serviceOntarioFlag
+        string epAdoptionStatus FK
+        date epGoLiveDate
+        date epTargetGoLiveDate
+        string epTargetWindow
+        string epStateSource
+    }
+
+    PortfolioOwners {
+        string portfolioOwnerCode PK
+        string portfolioOwnerName
+        string ownerTypeTypical
+    }
+
+    Clusters_and_ITS {
+        string deliveryGroupType
+        string deliveryGroupCode PK
+        string deliveryGroupName
+        boolean isCluster
+    }
+
+    EP_State_Mapping {
+        string epStateRaw
+        string epAdoptionStatus PK
+    }
+
+    EP_Capability_Library {
+        string capabilityId PK
+        string domain
+        string feature
+        string Availability
+        string Planned
+        string Notes
+    }
+
+    LoB_Capability_Seed {
+        string lobId FK
+        string lobKey
+        string capabilityId FK
+        string domain
+        string feature
+        string currentState
+        date plannedDate
+        string assessmentNotes
+    }
+
+    EP_Intake_Categories_1to9 {
+        int epCategoryId PK
+        string epCategoryName
+        string epCategoryDescription
+        boolean otherTextRequired
+    }
+
+    Intake {
+        string intakeId PK
+        string lobId FK
+        int epCategoryId FK
+        string status
+        string priority
+        date dueDate
+        string deepGate
+        string freeText
+    }
+
+    Document_Types {
+        string docType PK
+        string description
+    }
+
+    Artifact {
+        string artifactId PK
+        string docType FK
+        string lobId FK
+        string intakeId FK
+        string name
+        string urlOrRef
+    }
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Entity summary</h2>
+      <ul>
+        <li><strong>LoBs_Canonical</strong> – One row per LoB (Program Area). References PortfolioOwners (portfolioOwnerCode), Clusters_and_ITS (deliveryGroupCode), EP_State_Mapping (epAdoptionStatus).</li>
+        <li><strong>PortfolioOwners</strong> – Ministry/owner reference (dropdown).</li>
+        <li><strong>Clusters_and_ITS</strong> – Delivery group reference (CLUSTER vs ENTERPRISE_DIVISION; 8 clusters + ITS).</li>
+        <li><strong>EP_State_Mapping</strong> – Maps raw EP status labels to canonical epAdoptionStatus (LIVE, ONBOARDING, etc.).</li>
+        <li><strong>EP_Capability_Library</strong> – Capability catalog (puzzle pieces).</li>
+        <li><strong>LoB_Capability_Seed</strong> – LoB × Capability state (currentState: UNKNOWN, ENABLED, NOT_ENABLED, PLANNED, BLOCKED).</li>
+        <li><strong>EP_Intake_Categories_1to9</strong> – Intake category reference; category 9 requires free text.</li>
+        <li><strong>Intake</strong> – Intake items per LoB (category 1–9, status, priority, due date, DEEP gate; freeText required when category 9).</li>
+        <li><strong>Document_Types</strong> – Document type reference (BRD, SRD, SSD, SOW, etc.).</li>
+        <li><strong>Artifact</strong> – Document/artifact linked to LoB or Intake (docType, name, urlOrRef).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>DynamoDB single-table mapping (reference)</h2>
+      <p>For implementation, entities can be stored in a single DynamoDB table with composite keys:</p>
+      <ul>
+        <li><strong>LoB:</strong> PK=<code>LOB#&lt;lobId&gt;</code>, SK=<code>PROFILE</code></li>
+        <li><strong>LoB Capability:</strong> PK=<code>LOB#&lt;lobId&gt;</code>, SK=<code>CAP#&lt;capabilityId&gt;</code></li>
+        <li><strong>Intake:</strong> PK=<code>INTAKE#&lt;intakeId&gt;</code>, SK=<code>METADATA</code> (GSI: lobId, category, status)</li>
+        <li><strong>Reference:</strong> PK=<code>REF#&lt;table&gt;</code>, SK=<code>&lt;id&gt;</code> (e.g. REF#MINISTRY, REF#CAPABILITY, REF#INTAKE_CATEGORY, REF#DOC_TYPE)</li>
+      </ul>
+      <p class="ref">See <a href="/design.html#deepdive">Design Doc – Deep dive</a> for full PK/SK and GSI patterns.</p>
+    </section>
+
+    <p class="ref" style="margin-top: 48px;">Source: <code>EP_Canonical_Definitions_For_Cursor_v2_with_Legend.xlsx</code>. Diagram rendered with Mermaid. <a href="/user-guide.html">User Guide</a> · <a href="/design.html">Design Doc</a></p>
+  </div>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral', er: { diagramPadding: 20 } });
+  </script>
+</body>
+</html>

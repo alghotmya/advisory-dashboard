@@ -1,0 +1,50 @@
+[
+  {
+    "docType": "CHARTER",
+    "description": "Project Charter"
+  },
+  {
+    "docType": "BRD",
+    "description": "Business Requirements Document"
+  },
+  {
+    "docType": "SRD",
+    "description": "System Requirements Document"
+  },
+  {
+    "docType": "SSD",
+    "description": "Solution / System Design Document"
+  },
+  {
+    "docType": "SOW",
+    "description": "Statement of Work"
+  },
+  {
+    "docType": "MOP",
+    "description": "Method of Procedure / runbook"
+  },
+  {
+    "docType": "CUTOVER",
+    "description": "Cutover plan"
+  },
+  {
+    "docType": "ROLLBACK",
+    "description": "Rollback plan"
+  },
+  {
+    "docType": "GO_NO_GO",
+    "description": "Go/No-Go decision artifact"
+  },
+  {
+    "docType": "TRAINING",
+    "description": "Training / job aid / enablement material"
+  },
+  {
+    "docType": "KMS",
+    "description": "Knowledge article / knowledge base reference"
+  },
+  {
+    "docType": "OTHER",
+    "description": "Other (free text)"
+  }
+]

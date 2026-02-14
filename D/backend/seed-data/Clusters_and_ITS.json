@@ -1,0 +1,56 @@
+[
+  {
+    "deliveryGroupType": "CLUSTER",
+    "deliveryGroupCode": "CAC",
+    "deliveryGroupName": "Central Agencies Cluster",
+    "isCluster": true
+  },
+  {
+    "deliveryGroupType": "CLUSTER",
+    "deliveryGroupCode": "CSC",
+    "deliveryGroupName": "Community Services Cluster",
+    "isCluster": true
+  },
+  {
+    "deliveryGroupType": "CLUSTER",
+    "deliveryGroupCode": "CYSSC",
+    "deliveryGroupName": "Children, Youth and Social Services Cluster",
+    "isCluster": true
+  },
+  {
+    "deliveryGroupType": "CLUSTER",
+    "deliveryGroupCode": "GSIC",
+    "deliveryGroupName": "Government Services Integration Cluster",
+    "isCluster": true
+  },
+  {
+    "deliveryGroupType": "CLUSTER",
+    "deliveryGroupCode": "HSC",
+    "deliveryGroupName": "Health Services Cluster",
+    "isCluster": true
+  },
+  {
+    "deliveryGroupType": "CLUSTER",
+    "deliveryGroupCode": "JTS",
+    "deliveryGroupName": "Justice Technology Services",
+    "isCluster": true
+  },
+  {
+    "deliveryGroupType": "CLUSTER",
+    "deliveryGroupCode": "LRC",
+    "deliveryGroupName": "Land and Resources Cluster",
+    "isCluster": true
+  },
+  {
+    "deliveryGroupType": "CLUSTER",
+    "deliveryGroupCode": "LTC",
+    "deliveryGroupName": "Labour and Transportation Cluster",
+    "isCluster": true
+  },
+  {
+    "deliveryGroupType": "ENTERPRISE_DIVISION",
+    "deliveryGroupCode": "ITS",
+    "deliveryGroupName": "Infrastructure Technology Services",
+    "isCluster": false
+  }
+]
