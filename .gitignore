@@ -10,6 +10,10 @@ lerna-debug.log*
 node_modules
 dist
 
+# Large binaries – do not commit (exceed GitHub limits)
+node/
+AWSCLIV2.pkg
+
 # Env file with secrets – never commit
 .env
 .env.local
